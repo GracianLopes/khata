@@ -1,0 +1,15 @@
+config:
+  edition: 3
+
+# Every row is scoped to the authenticated user. The client claims rows it
+# created while signed out by setting user_id on first login, so a plain
+# equality filter is enough here.
+streams:
+  user_data:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM contacts WHERE user_id = auth.user_id()
+      - SELECT * FROM ledger_transactions WHERE user_id = auth.user_id()
+      - SELECT * FROM payments WHERE user_id = auth.user_id()
+      - SELECT * FROM attachments WHERE user_id = auth.user_id()
+      - SELECT * FROM reminder_logs WHERE user_id = auth.user_id()
